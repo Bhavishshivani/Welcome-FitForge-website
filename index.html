@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitForge - Fitness & Wellness</title>
+    <meta name="description" content="FitForge: Your ultimate destination for fitness, workouts, and nutrition tips. Start your journey today!">
+    <meta name="keywords" content="fitness, workouts, nutrition, health, FitForge">
+    <meta property="og:title" content="FitForge - Transform Your Body">
+    <meta property="og:description" content="Join FitForge for expert workout plans and nutrition tips.">
+    <meta property="og:image" content="/images/hero-bg.jpg">
+    <meta property="og:url" content="https://fitforge.example.com">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/framer-motion@6.5.1/dist/framer-motion.js"></script>
+    <script src="https://unpkg.com/lucide@0.307.0/dist/umd/lucide.min.js"></script>
+    <style>
+        :root {
+            --primary: #00ff00; /* Neon Green */
+            --background: #1a1a1a; /* Dark Base */
+            --foreground: #ffffff;
+            --secondary: #2d2d2d;
+        }
+        [data-theme="light"] {
+            --background: #f5f5f5;
+            --foreground: #1a1a1a;
+            --secondary: #e5e5e5;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--background);
+            color: var(--foreground);
+        }
+        h1, h2, h3 {
+            font-family: 'Poppins', sans-serif;
+        }
+        .animate-hero {
+            animation: slideIn 0.8s ease-out;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-[var(--secondary)] shadow-md">
+        <nav class="container mx-auto px-4 py-4 flex items-center justify-between">
+            <a href="#" class="flex items-center space-x-2">
+                <i data-lucide="dumbbell" class="w-6 h-6 text-[var(--primary)]"></i>
+                <span class="text-2xl font-bold">FitForge</span>
+            </a>
+            <div class="hidden md:flex space-x-6">
+                <a href="#home" class="hover:text-[var(--primary)]">Home</a>
+                <a href="#about" class="hover:text-[var(--primary)]">About</a>
+                <a href="#services" class="hover:text-[var(--primary)]">Services</a>
+                <a href="#blog" class="hover:text-[var(--primary)]">Blog</a>
+                <a href="#contact" class="hover:text-[var(--primary)]">Contact</a>
+                <a href="#login" class="hover:text-[var(--primary)]">Login</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button id="search-toggle" class="text-[var(--foreground)]">
+                    <i data-lucide="search" class="w-5 h-5"></i>
+                </button>
+                <button id="theme-toggle" class="text-[var(--foreground)]">
+                    <i data-lucide="moon" class="w-5 h-5"></i>
+                </button>
+                <button id="mobile-menu-toggle" class="md:hidden">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-[var(--secondary)]">
+            <div class="container mx-auto px-4 py-4 flex flex-col space-y-4">
+                <a href="#home" class="hover:text-[var(--primary)]">Home</a>
+                <a href="#about" class="hover:text-[var(--primary)]">About</a>
+                <a href="#services" class="hover:text-[var(--primary)]">Services</a>
+                <a href="#blog" class="hover:text-[var(--primary)]">Blog</a>
+                <a href="#contact" class="hover:text-[var(--primary)]">Contact</a>
+                <a href="#login" class="hover:text-[var(--primary)]">Login</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Search Overlay -->
+    <div id="search-overlay" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center">
+        <div class="bg-white p-4 rounded-lg w-full max-w-md">
+            <input id="search-input" type="text" placeholder="Search workouts, blogs..." class="w-full px-3 py-2 border border-gray-300 rounded-md" />
+            <div id="search-results" class="mt-4"></div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center">
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438')] bg-cover bg-center"></div>
+        <div class="absolute inset-0 bg-black/50"></div>
+        <div class="z-10 text-center text-white animate-hero">
+            <h1 class="text-5xl md:text-7xl font-bold">Welcome to FitForge</h1>
+            <p class="mt-4 text-xl md:text-2xl">Transform Your Body, Transform Your Life</p>
+            <div class="mt-6 space-x-4">
+                <a href="#contact" class="inline-block bg-[var(--primary)] text-[var(--background)] px-6 py-3 rounded-md hover:bg-green-400 transition">Get Started</a>
+                <a href="#services" class="inline-block bg-transparent border border-[var(--primary)] text-[var(--primary)] px-6 py-3 rounded-md hover:bg-[var(--primary)] hover:text-[var(--background)] transition">View Programs</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 container mx-auto px-4">
+        <h2 class="text-4xl font-bold text-center mb-8">About FitForge</h2>
+        <p class="text-lg text-center max-w-2xl mx-auto">FitForge is dedicated to helping you achieve your fitness goals through expert guidance, personalized workouts, and nutrition plans. Our mission is to empower everyone to live a healthier, stronger life.</p>
+        <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-[var(--secondary)] p-6 rounded-lg text-center hover:shadow-lg transition">
+                <i data-lucide="target" class="w-8 h-8 text-[var(--primary)] mx-auto mb-4"></i>
+                <h3 class="text-xl font-bold">Strength</h3>
+                <p>Build muscle with tailored plans.</p>
+            </div>
+            <div class="bg-[var(--secondary)] p-6 rounded-lg text-center hover:shadow-lg transition">
+                <i data-lucide="heart" class="w-8 h-8 text-[var(--primary)] mx-auto mb-4"></i>
+                <h3 class="text-xl font-bold">Discipline</h3>
+                <p>Stay consistent with our coaching.</p>
+            </div>
+            <div class="bg-[var(--secondary)] p-6 rounded-lg text-center hover:shadow-lg transition">
+                <i data-lucide="refresh-cw" class="w-8 h-8 text-[var(--primary)] mx-auto mb-4"></i>
+                <h3 class="text-xl font-bold">Recovery</h3>
+                <p>Optimize rest for maximum results.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-16 bg-[var(--secondary)]">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-8">Our Services</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-[var(--background)] p-6 rounded-lg text-center hover:shadow-lg transition">
+                    <h3 class="text-xl font-bold">Personal Training</h3>
+                    <p>One-on-one coaching sessions.</p>
+                    <a href="#contact" class="inline-block mt-4 text-[var(--primary)] hover:underline">Learn More</a>
+                </div>
+                <div class="bg-[var(--background)] p-6 rounded-lg text-center hover:shadow-lg transition">
+                    <h3 class="text-xl font-bold">Online Coaching</h3>
+                    <p>Virtual guidance anytime, anywhere.</p>
+                    <a href="#contact" class="inline-block mt-4 text-[var(--primary)] hover:underline">Learn More</a>
+                </div>
+                <div class="bg-[var(--background)] p-6 rounded-lg text-center hover:shadow-lg transition">
+                    <h3 class="text-xl font-bold">Meal Plans</h3>
+                    <p>Customized nutrition plans.</p>
+                    <a href="#contact" class="inline-block mt-4 text-[var(--primary)] hover:underline">Learn More</a>
+                </div>
+                <div class="bg-[var(--background)] p-6 rounded-lg text-center hover:shadow-lg transition">
+                    <h3 class="text-xl font-bold">Form Check</h3>
+                    <p>Ensure proper exercise technique.</p>
+                    <a href="#contact" class="inline-block mt-4 text-[var(--primary)] hover:underline">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-16 container mx-auto px-4">
+        <h2 class="text-4xl font-bold text-center mb-8">What Our Clients Say</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-[var(--secondary)] p-6 rounded-lg text-center">
+                <p class="italic">"FitForge transformed my life!"</p>
+                <p class="mt-2 font-bold">Ustad Naresh.</p>
+                <div class="flex justify-center mt-2">
+                    <i data-lucide="star" class="w-5 h-5 text-yellow-400"></i>
+                    <i data-lucide="star" class="w-5 h-5 text-yellow-400"></i>
+                    <i data-lucide="star" class="w-5 h-5 text-yellow-400"></i>
+                    <i data-lucide="star" class="w-5 h-5 text-yellow-400"></i>
+                    <i data-lucide="star" class="w-5 h-5 text-yellow-400"></i>
+                </div>
+            </div>
+            <div class="bg-[var(--secondary)] p-6 rounded-lg text-center">
+                <p class="italic">"Best coaching experience!"</p>
+                <p class="mt-2 font-bold">Bhavish shivani.</p>
+                <div class="flex justify-center mt-2">
+                    <i data-lucide="star" class="w-5 h-5 text-yellow-400"></i>
+                    <i data-lucide="star" class="w-5 h-5 text-yellow-400"></i>
+                    <i data-lucide="star" class="w-5 h-5 text-yellow-400"></i>
+                    <i data-lucide="star" class="w-5 h-5 text-yellow-400"></i>
+                    <i data-lucide="star" class="w-5 h-5 text-gray-400"></i>
+                </div>
+            </div>
+            <div class="bg-[var(--secondary)] p-6 rounded-lg text-center">
+                <p class="italic">"Loved the meal plans!"</p>
+                <p class="mt-2 font-bold">Chaman chouhan.</p>
+                <div class="flex justify-center mt-2">
+                    <i data-lucide="star" class="w-5 h-5 text-yellow-400"></i>
+                    <i data-lucide="star" class="w-5 h-5 text-yellow-400"></i>
+                    <i data-lucide="star" class="w-5 h-5 text-yellow-400"></i>
+                    <i data-lucide="star" class="w-5 h-5 text-yellow-400"></i>
+                    <i data-lucide="star" class="w-5 h-5 text-yellow-400"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog" class="py-16 bg-[var(--secondary)]">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-8">Latest Blog Posts</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-[var(--background)] p-6 rounded-lg hover:shadow-lg transition">
+                    <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438" alt="Blog 1" class="w-full h-48 object-cover rounded-md mb-4">
+                    <h3 class="text-xl font-bold">5 Tips for Effective Workouts</h3>
+                    <p class="mt-2">Learn how to maximize your gym sessions.</p>
+                    <a href="#" class="inline-block mt-4 text-[var(--primary)] hover:underline">Read More</a>
+                </div>
+                <div class="bg-[var(--background)] p-6 rounded-lg hover:shadow-lg transition">
+                    <img src="./713CKf+ZIOL._AC_SL1500_.jpg" alt="Blog 2" class="w-full h-48 object-cover rounded-md mb-4">
+                    <h3 class="text-xl font-bold">Nutrition for Beginners</h3>
+                    <p class="mt-2">Start your diet plan with these tips.</p>
+                    <a href="#" class="inline-block mt-4 text-[var(--primary)] hover:underline">Read More</a>
+                </div>
+                <div class="bg-[var(--background)] p-6 rounded-lg hover:shadow-lg transition">
+                    <img src="./images.jpeg" alt="Blog 3" class="w-full h-48 object-cover rounded-md mb-4">
+                    <h3 class="text-xl font-bold">Yoga for Stress Relief</h3>
+                    <p class="mt-2">Incorporate yoga into your routine.</p>
+                    <a href="#" class="inline-block mt-4 text-[var(--primary)] hover:underline">Read More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-16 container mx-auto px-4">
+        <h2 class="text-4xl font-bold text-center mb-8">Our Gallery</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438" alt="Workout 1" class="w-full h-64 object-cover rounded-md hover:scale-105 transition">
+            <img src="./new.webp" alt="Workout 2" class="w-full h-64 object-cover rounded-md hover:scale-105 transition">
+            <img src="./nalo.jpeg" alt="Workout 3" class="w-full h-64 object-cover rounded-md hover:scale-105 transition">
+        </div>
+    </section>
+
+    <!-- Video Tutorials Section -->
+    <section id="videos" class="py-16 bg-[var(--secondary)]">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-8">Video Tutorials</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="relative w-full h-64">
+                    <iframe class="w-full h-full rounded-md lazy" data-src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Workout Tutorial" frameborder="0" allowfullscreen></iframe>
+                </div>
+                <div class="relative w-full h-64">
+                    <iframe class="w-full h-full rounded-md lazy" data-src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Nutrition Guide" frameborder="0" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faqs" class="py-16 container mx-auto px-4">
+        <h2 class="text-4xl font-bold text-center mb-8">Frequently Asked Questions</h2>
+        <div class="space-y-4 max-w-2xl mx-auto">
+            <div class="bg-[var(--secondary)] p-4 rounded-md">
+                <h3 class="text-lg font-bold">How do I start with FitForge?</h3>
+                <p>Contact us to get a personalized plan!</p>
+            </div>
+            <div class="bg-[var(--secondary)] p-4 rounded-md">
+                <h3 class="text-lg font-bold">What equipment do I need?</h3>
+                <p>Most plans require minimal equipment.</p>
+            </div>
+            <div class="bg-[var(--secondary)] p-4 rounded-md">
+                <h3 class="text-lg font-bold">Are meal plans included?</h3>
+                <p>Yes, we offer customized nutrition plans.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+   <section id="contact" class="py-16 bg-[var(--secondary)]">
+    <div class="container mx-auto px-4">
+        <h2 class="text-4xl font-bold text-center mb-8 text-[var(--foreground)]">Contact Us</h2>
+        <div class="max-w-md mx-auto bg-[var(--background)] p-6 rounded-lg shadow-lg">
+            <form id="contact-form" class="space-y-4">
+                <div>
+                    <label for="contact-name" class="block text-[var(--foreground)] mb-1">Name</label>
+                    <input type="text" id="contact-name" name="contact-name" class="w-full px-4 py-2 border border-[var(--text-secondary)] rounded-md bg-[var(--background)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" placeholder="Enter your name" required>
+                </div>
+                <div>
+                    <label for="contact-email" class="block text-[var(--foreground)] mb-1">Email</label>
+                    <input type="email" id="contact-email" name="contact-email" class="w-full px-4 py-2 border border-[var(--text-secondary)] rounded-md bg-[var(--background)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" placeholder="Enter your email" required>
+                </div>
+                <div>
+                    <label for="contact-message" class="block text-[var(--foreground)] mb-1">Message</label>
+                    <textarea id="contact-message" name="contact-message" class="w-full px-4 py-2 border border-[var(--text-secondary)] rounded-md bg-[var(--background)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" rows="4" placeholder="Your message" required></textarea>
+                </div>
+                <div>
+                    <label class="flex items-center text-[var(--foreground)]">
+                        <input type="checkbox" id="captcha" class="mr-2">
+                        I'm not a robot
+                    </label>
+                </div>
+                <button type="submit" class="w-full bg-[var(--primary)] text-[var(--background)] py-2 rounded-md hover:bg-[var(--accent)] transition-colors">Send Message</button>
+            </form>
+        </div>
+    </div>
+</section>
+            <!-- Newsletter Signup -->
+            <!-- Newsletter Form (Main Section) -->
+<section id="newsletter" class="py-16 bg-[var(--secondary)] text-[var(--foreground)]">
+    <div class="container mx-auto px-4 text-center">
+        <h2 class="text-3xl font-bold mb-4">Join Our Newsletter</h2>
+        <p class="mb-6 text-[var(--text-secondary)]">Stay updated with the latest fitness tips and offers.</p>
+        <form id="newsletter-form" class="max-w-md mx-auto flex gap-2">
+            <input type="email" id="newsletter-email" name="newsletter-email" class="flex-grow px-4 py-2 border border-[var(--text-secondary)] rounded-md bg-[var(--background)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]" placeholder="Enter your email" required>
+            <button type="submit" class="bg-[var(--primary)] text-[var(--foreground)] px-6 py-2 rounded-md hover:bg-[var(--accent)] transition-colors">Subscribe</button>
+        </form>
+    </div>
+</section>
+
+<!-- Footer Newsletter Form -->
+<footer class="bg-[var(--secondary)] text-[var(--foreground)] py-8">
+    <div class="container mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div>
+                <h3 class="text-xl font-bold mb-4">FitForge</h3>
+                <p class="text-[var(--text-secondary)]">Your ultimate fitness destination.</p>
+            </div>
+            <div>
+                <h3 class="text-xl font-bold mb-4">Quick Links</h3>
+                <ul class="space-y-2">
+                    <li><a href="#home" class="hover:text-[var(--accent)]">Home</a></li>
+                    <li><a href="#services" class="hover:text-[var(--accent)]">Services</a></li>
+                    <li><a href="#blog" class="hover:text-[var(--accent)]">Blog</a></li>
+                    <li><a href="#contact" class="hover:text-[var(--accent)]">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-xl font-bold mb-4">Newsletter</h3>
+                <form id="footer-newsletter-form" class="flex gap-2">
+                    <input type="email" id="footer-newsletter-email" name="footer-newsletter-email" class="flex-grow px-4 py-2 border border-[var(--text-secondary)] rounded-md bg-[var(--background)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]" placeholder="Enter your email" required>
+                    <button type="submit" class="bg-[var(--accent)] text-[var(--background)] px-6 py-2 rounded-md hover:bg-[var(--primary)] transition-colors">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</footer>
+    <!-- Footer -->
+    <footer class="bg-[var(--background)] py-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold flex items-center">
+                        <i data-lucide="dumbbell" class="w-6 h-6 mr-2 text-[var(--primary)]"></i>
+                        FitForge
+                    </h3>
+                    <p class="mt-2">Your fitness journey starts here.</p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold">Quick Links</h3>
+                    <ul class="mt-2 space-y-2">
+                        <li><a href="#home" class="hover:text-[var(--primary)]">Home</a></li>
+                        <li><a href="#about" class="hover:text-[var(--primary)]">About</a></li>
+                        <li><a href="#services" class="hover:text-[var(--primary)]">Services</a></li>
+                        <li><a href="#contact" class="hover:text-[var(--primary)]">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold">Follow Us</h3>
+                    <div class="mt-2 flex space-x-4">
+                        <a href="#" class="hover:text-[var(--primary)]"><i data-lucide="instagram" class="w-6 h-6"></i></a>
+                        <a href="#" class="hover:text-[var(--primary)]"><i data-lucide="youtube" class="w-6 h-6"></i></a>
+                        <a href="#" class="hover:text-[var(--primary)]"><i data-lucide="twitter" class="w-6 h-6"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold">Newsletter</h3>
+                    <form id="footer-newsletter-form" class="mt-2 flex">
+                        <input id="footer-newsletter-email" type="email" placeholder="Enter your email" class="flex-1 px-3 py-2 border border-gray-300 rounded-l-md" required>
+                        <button type="submit" class="bg-[var(--primary)] text-[var(--background)] px-4 py-2 rounded-r-md hover:bg-green-400 transition">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="mt-8 text-center text-sm">
+                <p>&copy; 2025 FitForge. All rights reserved.</p>
+                <div class="mt-2 space-x-4">
+                    <a href="#" class="hover:text-[var(--primary)]">Privacy Policy</a>
+                    <a href="#" class="hover:text-[var(--primary)]">Terms of Service</a>
+                    <a href="/sitemap.xml" class="hover:text-[var(--primary)]">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+<script src="./index.js"></script>
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/1234567890?text=Hi%20FitForge%2C%20I%27m%20interested%20in%20your%20services!" class="fixed bottom-4 right-4 bg-[var(--primary)] text-[var(--background)] p-4 rounded-full hover:bg-green-400 transition">
+        <i data-lucide="message-circle" class="w-6 h-6"></i>
+    </a>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Theme Toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            themeToggle.innerHTML = newTheme === 'dark' ? '<i data-lucide="moon" class="w-5 h-5"></i>' : '<i data-lucide="sun" class="w-5 h-5"></i>';
+            lucide.createIcons();
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Search Overlay
+        const searchToggle = document.getElementById('search-toggle');
+        const searchOverlay = document.getElementById('search-overlay');
+        const searchInput = document.getElementById('search-input');
+        const searchResults = document.getElementById('search-results');
+        searchToggle.addEventListener('click', () => {
+            searchOverlay.classList.toggle('hidden');
+            searchInput.focus();
+        });
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            const results = [
+                { title: '5 Tips for Effective Workouts', url: '#blog' },
+                { title: 'Nutrition for Beginners', url: '#blog' },
+                { title: 'Yoga for Stress Relief', url: '#blog' },
+                { title: 'Personal Training', url: '#services' }
+            ].filter(item => item.title.toLowerCase().includes(query));
+            searchResults.innerHTML = results.length ? results.map(r => `<a href="${r.url}" class="block p-2 hover:bg-gray-100">${r.title}</a>`).join('') : '<p>No results found</p>';
+        });
+
+        // Lazy Load Videos
+        const lazyVideos = document.querySelectorAll('iframe.lazy');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const iframe = entry.target;
+                    iframe.src = iframe.dataset.src;
+                    iframe.classList.remove('lazy');
+                    observer.unobserve(iframe);
+                }
+            });
+        });
+        lazyVideos.forEach(video => observer.observe(video));
+
+        // Contact Form Submission
+        document.getElementById('contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('contact-name').value;
+            const email = document.getElementById('contact-email').value;
+            const message = document.getElementById('contact-message').value;
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                alert('Please enter a valid email');
+                return;
+            }
+            alert(`Message sent from ${name}!`);
+            // Replace with API call to Nodemailer endpoint
+        });
+
+        // Newsletter Form Submission
+        document.querySelectorAll('#newsletter-form, #footer-newsletter-form').forEach(form => {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const email = form.querySelector('input[type="email"]').value;
+                if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                    alert('Please enter a valid email');
+                    return;
+                }
+                alert(`Subscribed with ${email}!`);
+                // Replace with API call to save subscriber
+            });
+        });
+
+        // Login/Signup Form Toggle
+        document.getElementById('show-signup').addEventListener('click', (e) => {
+            e.preventDefault();
+            document.getElementById('login-form').classList.add('hidden');
+            document.getElementById('signup-form').classList.remove('hidden');
+        });
+        document.getElementById('show-login').addEventListener('click', (e) => {
+            e.preventDefault();
+            document.getElementById('signup-form').classList.add('hidden');
+            document.getElementById('login-form').classList.remove('hidden');
+        });
+
+        // Login Form Submission
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            if (!email || !password) {
+                alert('Please fill in all fields');
+                return;
+            }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                alert('Please enter a valid email');
+                return;
+            }
+            alert(`Login successful for ${email}`);
+            // Replace with backend API call
+        });
+
+        // Signup Form Submission
+        document.getElementById('signupForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const username = document.getElementById('signup-username').value;
+            const email = document.getElementById('signup-email').value;
+            const password = document.getElementById('signup-password').value;
+            if (!username || !email || !password) {
+                alert('Please fill in all fields');
+                return;
+            }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                alert('Please enter a valid email');
+                return;
+            }
+            if (password.length < 6) {
+                alert('Password must be at least 6 characters');
+                return;
+            }
+            alert(`Signup successful for ${username}`);
+            // Replace with backend API call
+        });
+
+        // Framer Motion Animations (for hero section)
+        if (window.motion) {
+            const hero = document.querySelector('.animate-hero');
+            motion.spring(hero, { y: 0, opacity: 1 }, { stiffness: 100, damping: 20 });
+        }
+    </script>
+</body>
+</html>
